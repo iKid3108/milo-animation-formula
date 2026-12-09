@@ -40,10 +40,10 @@ class TestMain(unittest.TestCase):
         self.assertNotIn(chr(126), self.text)
 
     def test_milo_clause_locked(self):
-        # the clause appears on the MILO line and on scene lines 1-4;
-        # scene 5 carries the <MILO> slot, which the template expands.
-        self.assertEqual(self.text.count(CAT), 5)
-        self.assertEqual(self.text.count("<MILO>"), 2)
+        # the clause is spelled out on the MILO line and on all five scene
+        # lines, and the template also carries the <MILO> slot once.
+        self.assertEqual(self.text.count(CAT), 6)
+        self.assertEqual(self.text.count("<MILO>"), 1)
 
     def test_all_five_scene_numbers(self):
         for n in ("1", "2", "3", "4", "5"):
