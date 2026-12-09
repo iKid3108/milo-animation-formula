@@ -8,7 +8,7 @@ A scene-locked AI animation formula for **Milo the Orange Cat and the Rain Lante
 
 ## Entry
 
-`main.py` writes the 995-character formula to `/output/entry.txt`.
+`main.py` writes the 1007-character formula to `/output/entry.txt`.
 
 ## Run
 
