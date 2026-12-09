@@ -10,7 +10,7 @@ import sys
 ENTRY = """MILO FORMULA
 TEMPLATE: "<scene>. <MILO>. <light>, <camera>, volumetric rain, watercolour."
 MILO (verbatim each scene): orange tabby, white bib, gold eyes, notched ear, red collar.
-STACK: ComfyUI; SDXL+AnimateDiff-Lightning; 1024x576; 24fps; 28 steps; CFG 7; DPM++ 2M; motion 0.8; ctx 16/ov 4; ESRGAN 2x; fixed seeds
+STACK: ComfyUI; SDXL+AnimateDiff-Lightning; 1024x576; 24 fps; 28 sampler steps; CFG 7; DPM++2M; motion0.8; ctx 16/ov 4; ESRGAN2x;seed/scene
 LIGHT: slate-blue rain to amber lantern key, rising; CAMERA: slow dolly move per shot, no cuts.
 1 street, push-in 101: orange tabby, white bib, gold eyes, notched ear, red collar.
 2 awning puddle, tilt-down 202: orange tabby, white bib, gold eyes, notched ear, red collar.
