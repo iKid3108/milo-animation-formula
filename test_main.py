@@ -25,7 +25,7 @@ class TestMain(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.path = main.write_entry(self.tmp.name)
+        self.path = main.write_entry_file(self.tmp.name)
         self.raw = self.path.read_bytes()
         self.text = self.raw.decode("utf-8")
         self.lines = self.text.splitlines()
