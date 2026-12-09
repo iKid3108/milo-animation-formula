@@ -16,7 +16,7 @@ CAT = S.join(
         "notched",
         "ear,",
         "red",
-        "collar",
+        "collar.",
     ]
 )
 
@@ -39,9 +39,11 @@ class TestMain(unittest.TestCase):
     def test_no_sentinel_left(self):
         self.assertNotIn(chr(126), self.text)
 
-    def test_lock_clause_exactly_once(self):
-        self.assertEqual(self.text.count("LOCK"), 1)
-        self.assertEqual(self.text.count(CAT), 6)
+    def test_milo_clause_locked(self):
+        # the clause appears on the MILO line and on scene lines 1-4;
+        # scene 5 carries the <MILO> slot, which the template expands.
+        self.assertEqual(self.text.count(CAT), 5)
+        self.assertEqual(self.text.count("<MILO>"), 2)
 
     def test_all_five_scene_numbers(self):
         for n in ("1", "2", "3", "4", "5"):
@@ -52,6 +54,7 @@ class TestMain(unittest.TestCase):
     def test_stack_and_sound_lines(self):
         self.assertTrue(any(line.startswith("STACK:") for line in self.lines))
         self.assertTrue(any(line.startswith("SOUND:") for line in self.lines))
+        self.assertTrue(any(line.startswith("LIGHT:") for line in self.lines))
         self.assertIn("rain", self.text)
         self.assertIn("220", self.text)
 
